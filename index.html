@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Verifikasi Data Asrama</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef2f7;
+        padding: 20px;
+    }
+    .box {
+        max-width: 450px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        border: 1px solid #bbb;
+        font-size: 15px;
+    }
+    button {
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #005fcc;
+    }
+    .result {
+        padding: 12px;
+        border-radius: 6px;
+        margin-top: 20px;
+    }
+    .success {
+        background: #d4edda;
+        color: #155724;
+    }
+    .error {
+        background: #f8d7da;
+        color: #721c24;
+    }
+</style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Verifikasi Data Asrama</h2>
+
+    <label>Masukkan Nama + House (contoh: budi santoso/lion):</label>
+    <input type="text" id="inputNama" placeholder="ketik nama/house">
+
+    <label>Pilih Jenis Asrama:</label>
+    <select id="jenisAsrama">
+        <option value="">Pilih jenis asrama...</option>
+        <option value="putra">Putra</option>
+        <option value="putri">Putri</option>
+    </select>
+
+    <label>Pilih Gedung Asrama:</label>
+    <select id="gedungAsrama">
+        <option value="">Pilih gedung...</option>
+        <option value="soekarno">Soekarno</option>
+        <option value="hatta">Hatta</option>
+        <option value="ahmad yani">Ahmad Yani</option>
+        <option value="d.sekartaji">D. Sekartaji</option>
+        <option value="d.ambarsari">D. Ambarsari</option>
+        <option value="cut meutia">Cut Meutia</option>
+        <option value="d.kilisuci">D. Kilisuci</option>
+    </select>
+
+    <button onclick="cek()">VERIFIKASI</button>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+// daftar house yang diperbolehkan
+const houseValid = [
+    "mantaray", "dolphin", "shark", "rhino",
+    "lion", "komodo", "eagle", "dove", "hornbill"
+];
+
+function cek() {
+    let input = document.getElementById("inputNama").value.trim();
+    let jenis = document.getElementById("jenisAsrama").value;
+    let gedung = document.getElementById("gedungAsrama").value;
+    let hasil = document.getElementById("hasil");
+
+    // cek kelengkapan data
+    if (!input || !jenis || !gedung) {
+        hasil.innerHTML = `<div class="result error">❗ Semua form wajib diisi!</div>`;
+        return;
+    }
+
+    // cek format nama/house
+    if (!input.includes("/")) {
+        hasil.innerHTML = `<div class="result error">✖ Format salah! Gunakan nama/house (contoh: budi santoso/lion)</div>`;
+        return;
+    }
+
+    // pecah nama dan house
+    let pisah = input.split("/");
+    let nama = pisah[0].trim();
+    let house = pisah[1].trim().toLowerCase();
+
+    // jika tidak lengkap
+    if (!nama || !house) {
+        hasil.innerHTML = `<div class="result error">✖ Format tidak lengkap. Contoh: budi santoso/lion</div>`;
+        return;
+    }
+
+    // cek apakah house valid
+    if (!houseValid.includes(house)) {
+        hasil.innerHTML = `
+            <div class="result error">
+                ✖ House <b>${house}</b> tidak ditemukan.<br>
+                Data tidak valid.
+            </div>
+        `;
+        return;
+    }
+
+    // jika semua valid
+    hasil.innerHTML = `
+        <div class="result success">
+            ✔ <b>Terverifikasi</b><br><br>
+            Nama: ${nama}<br>
+            House: ${house}<br>
+            Jenis Asrama: ${jenis}<br>
+            Gedung Asrama: ${gedung}
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
